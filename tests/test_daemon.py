@@ -1112,7 +1112,7 @@ class DaemonTest(unittest.TestCase):
         ping.assert_not_called()
         start.assert_not_called()
 
-    def test_daemon_startup_failure_does_not_break_keychain_crud(self) -> None:
+    def test_retired_keychain_crud_does_not_start_daemon(self) -> None:
         metadata = EntryMetadata(name="RB06_KEY", service="svc", account="acct")
         commands = (
             [
@@ -1182,11 +1182,14 @@ class DaemonTest(unittest.TestCase):
                 side_effect=DaemonError("daemon did not become reachable"),
             ) as start,
             redirect_stdout(io.StringIO()),
-            redirect_stderr(io.StringIO()),
+            redirect_stderr(io.StringIO()) as errors,
         ):
             for argv in commands:
                 with self.subTest(command=argv[1]), mock.patch("sys.argv", argv):
-                    self.assertEqual(main(), 0)
+                    with self.assertRaises(SystemExit) as result:
+                        main()
+                    self.assertEqual(result.exception.code, 2)
+        self.assertIn("invalid choice: 'keychain'", errors.getvalue())
         ping.assert_not_called()
         start.assert_not_called()
 

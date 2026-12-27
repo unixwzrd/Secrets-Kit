@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "seckit"
-version = "2.0.5"
+version = "2.0.6"
 description = "Local macOS and Linux CLI for handling secrets and PII without leaving them scattered in plain-text files"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -12,6 +12,9 @@ license = "MIT"
 authors = [{ name = "unixwzrd", email = "unixwzrd@unixwzrd.ai" }]
 dependencies = [
   "cryptography==50.0.1",
+  "certifi>=2026.10.19",
+  "dnspython>=2.9.2,<3",
+  "urllib3>=2.8.0,<3",
   "cbor2>=5.4.0,<6.0.0",
   "libp2p==0.7.0+seckit.4",
   "psutil==7.2.2",
