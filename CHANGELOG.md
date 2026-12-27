@@ -4,6 +4,14 @@ Customer-facing changes. This file is derived from the authoritative public chan
 
 ## Unreleased
 
+## 2.0.6 — stable release
+
+- Update the client installation requirements for certificate verification, DNS handling, and HTTP transport dependencies to versions with published security fixes. Saved credentials, peer authorization, and subscription behavior are unchanged.
+
+## 2.0.6b1 — public beta
+
+- Update the client installation requirements for certificate verification, DNS handling, and HTTP transport dependencies to versions with published security fixes. Saved credentials, peer authorization, and subscription behavior are unchanged.
+
 ## 2.0.5 — stable release
 
 - Deliver pending endpoint history to each authorized peer in transaction order so a newly joined device can synchronize even after other peers accumulate updates.

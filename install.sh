@@ -938,7 +938,7 @@ prepare_intel_native_runtime() {
   # Bootstrap only published wheels, then install our Python-only helper without
   # dependency resolution. Nothing runs from the customer's active generation.
   run_capture "${UV_BIN}" pip install --python "${TARGET_RUNTIME}/bin/python" \
-    --only-binary :all: 'tomli>=2.0.0' 'zstandard==0.25.0' certifi \
+    --only-binary :all: 'tomli>=2.0.0' 'zstandard==0.25.0' 'certifi>=2026.10.19' \
     || install_die "failed preparing Intel dependency reader"
   (cd "${SECKIT_INSTALL_ROOT}" && run_capture "${UV_BIN}" pip install \
     --python "${TARGET_RUNTIME}/bin/python" --no-deps "${PACKAGE_SPEC}") \
