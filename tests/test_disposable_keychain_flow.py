@@ -46,6 +46,7 @@ def _locked_keychain_tests_enabled() -> bool:
 
 
 @unittest.skipUnless(sys.platform == "darwin", "macOS-only integration test")
+@unittest.skip("Direct Keychain CRUD is retired; SQLite and migration flows are tested separately")
 class DisposableKeychainFlowTest(unittest.TestCase):
     def test_direct_transfer_between_two_keychains(self) -> None:
         src = make_temp_keychain(password="src-pass")

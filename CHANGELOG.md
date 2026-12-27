@@ -4,6 +4,10 @@ Customer-facing changes. This file is derived from the authoritative public chan
 
 ## Unreleased
 
+## 2.0.6b1 — public beta
+
+- Update the client installation requirements for certificate verification, DNS handling, and HTTP transport dependencies to versions with published security fixes. Saved credentials, peer authorization, and subscription behavior are unchanged.
+
 ## 2.0.5b9 — public beta
 
 - Keep the MCP server inside the configured service and account when listing credential metadata, including when another service uses the same credential name.

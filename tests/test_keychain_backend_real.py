@@ -22,6 +22,7 @@ from secrets_kit.backends.keychain import (
 
 @unittest.skipUnless(sys.platform == "darwin", "macOS-only backend test")
 @unittest.skipUnless(check_security_cli(), "security CLI not available")
+@unittest.skip("Direct Keychain CRUD is retired; migration tests cover legacy Keychain reads")
 class KeychainBackendRealTest(unittest.TestCase):
     def test_temp_keychain_crud_and_metadata(self) -> None:
         fixture = make_temp_keychain()
